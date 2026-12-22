@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex" />
+  <title>ND PharmInfo — Clinical Pharmacy Reference App</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #F2F4F7;
+      --bg-dark: #0F1418;
+      --surface-light: #FFFFFF;
+      --surface-dark: #171E24;
+      --surface-alt-light: #F6F8FA;
+      --surface-alt-dark: #1F2830;
+      --border-light: #D5DDE5;
+      --border-dark: #2C3742;
+      --text-light: #131B23;
+      --text-dark: #EEF2F6;
+      --text-secondary-light: #4A5868;
+      --text-secondary-dark: #A8B5C4;
+      --primary-light: #1F6FC5;
+      --primary-dark: #6CB2F7;
+      --on-primary-light: #FFFFFF;
+      --on-primary-dark: #092038;
+      --primary-container-light: #E3EEFB;
+      --primary-container-dark: #162E49;
+      --on-primary-container-light: #0D4A8C;
+      --on-primary-container-dark: #C8E1FB;
+      --success-container-light: #E3F3E8;
+      --success-container-dark: #163622;
+      --on-success-container-light: #145A30;
+      --on-success-container-dark: #AEE8C0;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --text-secondary: var(--text-secondary-light);
+      --primary: var(--primary-light);
+      --on-primary: var(--on-primary-light);
+      --primary-container: var(--primary-container-light);
+      --on-primary-container: var(--on-primary-container-light);
+      --success-container: var(--success-container-light);
+      --on-success-container: var(--on-success-container-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --text-secondary: var(--text-secondary-dark);
+        --primary: var(--primary-dark);
+        --on-primary: var(--on-primary-dark);
+        --primary-container: var(--primary-container-dark);
+        --on-primary-container: var(--on-primary-container-dark);
+        --success-container: var(--success-container-dark);
+        --on-success-container: var(--on-success-container-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+        --primary: light-dark(var(--primary-light), var(--primary-dark));
+        --on-primary: light-dark(var(--on-primary-light), var(--on-primary-dark));
+        --primary-container: light-dark(var(--primary-container-light), var(--primary-container-dark));
+        --on-primary-container: light-dark(var(--on-primary-container-light), var(--on-primary-container-dark));
+        --success-container: light-dark(var(--success-container-light), var(--success-container-dark));
+        --on-success-container: light-dark(var(--on-success-container-light), var(--on-success-container-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 40px 24px 72px;
+      }
+      .card {
+        padding: 40px 44px;
+      }
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .hero {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .downloads {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    @media (min-width: 600px) {
+      .downloads {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .download-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 16px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .platform-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+      white-space: nowrap;
+    }
+
+    .platform-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .features li {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .features strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .features span {
+      color: var(--text-secondary);
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+    }
+
+    .steps strong {
+      color: var(--text);
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .notice p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="card">
+      <header class="hero">
+        <img
+          class="app-icon"
+          src="icon.png"
+          width="88"
+          height="88"
+          alt="ND PharmInfo app icon"
+        />
+        <div>
+          <span class="eyebrow">Clinical Pharmacy Reference</span>
+          <h1>ND PharmInfo</h1>
+          <p class="lead">
+            Hospital formulary, drug monographs, critical drug lists, and clinical calculators for authorized healthcare staff.
+          </p>
+        </div>
+      </header>
+
+      <section aria-labelledby="download-heading">
+        <h2 id="download-heading">Download the App</h2>
+        <div class="downloads">
+          <div class="download-box">
+            <div>
+              <div class="platform-header">
+                <h3 class="platform-title">Android</h3>
+                <span class="version-pill">v1.0.0 · APK</span>
+              </div>
+              <p class="platform-desc" style="margin-top: 6px;">
+                Direct signed APK installer with automatic over-the-air updates after installation.
+              </p>
+            </div>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/timothy13232/ndh-pharminfo/releases/latest/download/nd-pharminfo.apk"
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Android APK
+            </a>
+          </div>
+
+          <div class="download-box">
+            <div>
+              <div class="platform-header">
+                <h3 class="platform-title">iPhone &amp; iPad</h3>
+                <span class="version-pill">App Store</span>
+              </div>
+              <p class="platform-desc" style="margin-top: 6px;">
+                Install and receive updates directly from the Apple App Store for iOS and iPadOS.
+              </p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://apps.apple.com/app/id1620841059"
+              rel="noopener noreferrer"
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Open on App Store
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="install-heading">
+        <h2 id="install-heading">Android Installation Steps</h2>
+        <ol class="steps">
+          <li>Tap <strong>Download Android APK</strong> above and wait for <code>nd-pharminfo.apk</code> to finish downloading.</li>
+          <li>Open the downloaded file. If prompted by Android, allow <strong>Install unknown apps</strong> for your browser.</li>
+          <li>Tap <strong>Install</strong>, open <strong>ND PharmInfo</strong>, and enter your single-use invite code during initial setup.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">Key Features</h2>
+        <ul class="features" role="list">
+          <li>
+            <strong>Unified Search</strong>
+            <span>Look up drugs by generic name, trade name, or item code directly from Home.</span>
+          </li>
+          <li>
+            <strong>Hospital Formulary &amp; Monographs</strong>
+            <span>Browse by BNF class, filter by status, and view dosing, warnings, product photos, and inserts.</span>
+          </li>
+          <li>
+            <strong>Critical Antimicrobials &amp; Antidotes</strong>
+            <span>Check tier levels, availability, clinical indications, and pack sizes offline.</span>
+          </li>
+          <li>
+            <strong>Clinical Calculators</strong>
+            <span>Renal function (Cockcroft-Gault, MDRD, CKD-EPI 2021), date/supply duration, and Privigen rate.</span>
+          </li>
+          <li>
+            <strong>On-Device Medication Reconciliation</strong>
+            <span>Build visual medication lists locally with no patient identifiers and 48-hour auto-cleanup.</span>
+          </li>
+          <li>
+            <strong>Pharmacy Staff Tools</strong>
+            <span>Verified staff access to shelf locations, pharmacy tips, and searchable reference PDFs.</span>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="notice" aria-label="Access and clinical disclaimer">
+        <p>
+          <strong>Authorized Access:</strong> ND PharmInfo requires a single-use organizational invite code on first launch. No personal user account or patient data is collected.
+        </p>
+        <p>
+          <strong>Clinical Disclaimer:</strong> Intended solely for qualified healthcare professionals as a quick clinical reference. Does not replace professional clinical judgment or official prescribing information.
+        </p>
+      </aside>
+
+      <footer>
+        <span>ND PharmInfo · Current release: v1.0.0</span>
+        <a href="https://timothy13232.github.io/ndh-pharminfo-privacy/" rel="noopener noreferrer">Privacy Policy</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
