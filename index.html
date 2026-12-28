@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="robots" content="noindex" />
-  <title>ND PharmInfo — Clinical Pharmacy Reference App</title>
+  <title>Install ND PharmInfo</title>
   <link rel="icon" type="image/png" href="icon.png" />
   <style>
     :root {
@@ -31,6 +31,10 @@
       --primary-container-dark: #162E49;
       --on-primary-container-light: #0D4A8C;
       --on-primary-container-dark: #C8E1FB;
+      --warning-container-light: #FFF0D9;
+      --warning-container-dark: #3A2A10;
+      --on-warning-container-light: #7A4100;
+      --on-warning-container-dark: #FFD9A1;
       --success-container-light: #E3F3E8;
       --success-container-dark: #163622;
       --on-success-container-light: #145A30;
@@ -46,6 +50,8 @@
       --on-primary: var(--on-primary-light);
       --primary-container: var(--primary-container-light);
       --on-primary-container: var(--on-primary-container-light);
+      --warning-container: var(--warning-container-light);
+      --on-warning-container: var(--on-warning-container-light);
       --success-container: var(--success-container-light);
       --on-success-container: var(--on-success-container-light);
     }
@@ -62,6 +68,8 @@
         --on-primary: var(--on-primary-dark);
         --primary-container: var(--primary-container-dark);
         --on-primary-container: var(--on-primary-container-dark);
+        --warning-container: var(--warning-container-dark);
+        --on-warning-container: var(--on-warning-container-dark);
         --success-container: var(--success-container-dark);
         --on-success-container: var(--on-success-container-dark);
       }
@@ -79,6 +87,8 @@
         --on-primary: light-dark(var(--on-primary-light), var(--on-primary-dark));
         --primary-container: light-dark(var(--primary-container-light), var(--primary-container-dark));
         --on-primary-container: light-dark(var(--on-primary-container-light), var(--on-primary-container-dark));
+        --warning-container: light-dark(var(--warning-container-light), var(--warning-container-dark));
+        --on-warning-container: light-dark(var(--on-warning-container-light), var(--on-warning-container-dark));
         --success-container: light-dark(var(--success-container-light), var(--success-container-dark));
         --on-success-container: light-dark(var(--on-success-container-light), var(--on-success-container-dark));
       }
@@ -90,75 +100,79 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 56px;
+      padding: 16px 14px 44px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.5;
       background-color: var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
     .shell {
-      max-width: 780px;
+      max-width: 560px;
       margin: 0 auto;
+    }
+
+    .browser-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+      font-size: 14px;
+      line-height: 1.45;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    }
+
+    .browser-banner[hidden] {
+      display: none;
+    }
+
+    .browser-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 22px;
+      padding: 20px 18px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 560px) {
       body {
-        padding: 40px 24px 72px;
+        padding: 32px 20px 64px;
       }
       .card {
-        padding: 40px 44px;
+        padding: 28px 28px;
       }
     }
 
+    /* Compact mobile-first brand header */
     .hero {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    @media (min-width: 600px) {
-      .hero {
-        flex-direction: row;
-        align-items: center;
-        gap: 24px;
-      }
+      align-items: center;
+      gap: 14px;
     }
 
     .app-icon {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background-color: #FFFFFF;
       flex-shrink: 0;
       display: block;
     }
 
-    .eyebrow {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      margin-bottom: 8px;
-    }
-
     h1 {
-      margin: 0 0 6px;
-      font-size: 30px;
+      margin: 0 0 2px;
+      font-size: 24px;
       line-height: 1.2;
       letter-spacing: -0.02em;
     }
@@ -166,55 +180,92 @@
     .lead {
       margin: 0;
       color: var(--text-secondary);
-      font-size: 16px;
+      font-size: 14px;
+      line-height: 1.4;
     }
 
-    h2 {
-      margin: 32px 0 12px;
-      font-size: 19px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
+    /* Accessible platform tabs (non-color underline indicator + ARIA state) */
+    .tabs {
+      margin-top: 18px;
     }
 
-    p {
-      margin: 0 0 14px;
-    }
-
-    .downloads {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 26px;
-    }
-
-    @media (min-width: 600px) {
-      .downloads {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .download-box {
+    .tablist {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 20px;
-      border-radius: 16px;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      gap: 4px;
     }
 
-    .platform-header {
+    .tab-btn {
+      position: relative;
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 46px;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px -1px;
+      border-block-end: 3px solid var(--primary);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .detected-badge {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tab-btn.is-detected .detected-badge {
+      display: inline-block;
+    }
+
+    .tab-panels {
+      display: grid;
+    }
+
+    .tab-panel {
+      grid-area: 1 / 1;
+    }
+
+    /* Keep padding on inner child so hidden="until-found" renders no empty strip */
+    .panel-inner {
+      padding-top: 16px;
+    }
+
+    .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .platform-title {
-      font-size: 17px;
-      font-weight: 700;
+    .panel-title {
       margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .version-pill {
@@ -227,10 +278,77 @@
       white-space: nowrap;
     }
 
-    .platform-desc {
+    /* Guided numbered step cards */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-heading {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .step-desc {
       margin: 0;
       font-size: 14px;
       color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .step-desc strong {
+      color: var(--text);
+    }
+
+    .step-desc code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .step-action {
+      margin-top: 10px;
     }
 
     .btn {
@@ -238,14 +356,17 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      width: 100%;
       min-block-size: 46px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 12px;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       text-align: center;
       border: 1px solid transparent;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -263,216 +384,523 @@
       opacity: 0.92;
     }
 
-    :where(a:any-link, button):focus-visible {
+    :where(a:any-link, button, summary):focus-visible {
       outline: 3px solid var(--primary);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
 
-    .features {
+    /* Secondary details accordion */
+    .extra-sections {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    details {
+      border-radius: 14px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    summary {
       list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
     }
 
-    @media (min-width: 600px) {
-      .features {
-        grid-template-columns: 1fr 1fr;
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "";
+      inline-size: 16px;
+      block-size: 16px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: rotate 0.2s ease;
+      }
+      details::details-content {
+        transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out, display 0.25s ease-in-out;
+        transition-behavior: allow-discrete;
       }
     }
 
-    .features li {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 14px;
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
     }
 
-    .features strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 3px;
-      color: var(--text);
+    details:not([open])::details-content {
+      block-size: 0;
     }
 
-    .features span {
-      color: var(--text-secondary);
-    }
-
-    .steps {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .steps li {
-      margin-bottom: 8px;
-    }
-
-    .steps strong {
-      color: var(--text);
-    }
-
-    .notice {
-      margin-top: 24px;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
+    .details-body {
+      padding: 0 14px 14px;
       font-size: 14px;
       color: var(--text-secondary);
     }
 
-    .notice p:last-child {
+    .details-body p {
+      margin: 0 0 10px;
+    }
+
+    .details-body p:last-child {
       margin-bottom: 0;
     }
 
-    a {
-      color: var(--primary);
+    .details-body strong {
+      color: var(--text);
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
     }
 
     footer {
-      margin-top: 28px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-secondary);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 16px;
     }
+
+    a {
+      color: var(--primary);
+    }
+
+    /* Native modal dialog for Android post-download checklist */
+    dialog {
+      max-width: min(440px, calc(100vw - 28px));
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 23, 31, 0.55);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      padding: 22px 20px 20px;
+    }
+
+    .dialog-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    .dialog-subtitle {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .dialog-steps {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .dialog-steps li {
+      margin-bottom: 8px;
+    }
+
+    .dialog-steps strong {
+      color: var(--text);
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="shell">
+    <div id="inapp-banner" class="browser-banner" role="alert" hidden>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <div>
+        <strong>Open in <span id="inapp-browser-name">Safari / Chrome</span>:</strong>
+        Tap the menu (<strong>⋯</strong>) in the corner and choose <strong>Open in Browser</strong> so installation is not blocked.
+      </div>
+    </div>
+
     <main class="card">
       <header class="hero">
         <img
           class="app-icon"
           src="icon.png"
-          width="88"
-          height="88"
+          width="58"
+          height="58"
           alt="ND PharmInfo app icon"
         />
         <div>
-          <span class="eyebrow">Clinical Pharmacy Reference</span>
           <h1>ND PharmInfo</h1>
-          <p class="lead">
-            Hospital formulary, drug monographs, critical drug lists, and clinical calculators for authorized healthcare staff.
-          </p>
+          <p class="lead">Follow the steps below to install on your phone or tablet.</p>
         </div>
       </header>
 
-      <section aria-labelledby="download-heading">
-        <h2 id="download-heading">Download the App</h2>
-        <div class="downloads">
-          <div class="download-box">
-            <div>
-              <div class="platform-header">
-                <h3 class="platform-title">Android</h3>
-                <span class="version-pill">v1.0.0 · APK</span>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Choose your device">
+          <button
+            type="button"
+            id="tab-ios"
+            class="tab-btn"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+          >
+            iPhone / iPad
+            <span class="detected-badge">This device</span>
+          </button>
+          <button
+            type="button"
+            id="tab-android"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Android
+            <span class="detected-badge">This device</span>
+          </button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- iOS / TestFlight panel -->
+          <div id="panel-ios" class="tab-panel" role="tabpanel" aria-labelledby="tab-ios">
+            <div class="panel-inner">
+              <div class="panel-header">
+                <h2 class="panel-title">iPhone &amp; iPad Installation</h2>
+                <span class="version-pill">TestFlight · v1.0.0</span>
               </div>
-              <p class="platform-desc" style="margin-top: 6px;">
-                Direct signed APK installer with automatic over-the-air updates after installation.
-              </p>
+
+              <ol class="step-list">
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Install Apple TestFlight</h3>
+                    <p class="step-desc">
+                      Required once for iOS testing. <strong>Skip this step</strong> if TestFlight is already installed.
+                    </p>
+                    <div class="step-action">
+                      <a
+                        class="btn btn-secondary"
+                        href="https://apps.apple.com/app/testflight/id899247664"
+                        rel="noopener noreferrer"
+                      >
+                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        Get TestFlight on App Store
+                      </a>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Join &amp; install ND PharmInfo</h3>
+                    <p class="step-desc">
+                      Tap the button below to open in TestFlight, then tap <strong>Accept</strong> &rarr; <strong>Install</strong>.
+                    </p>
+                    <div class="step-action">
+                      <a
+                        class="btn btn-primary"
+                        href="https://testflight.apple.com/join/tmsDTC5C"
+                        rel="noopener noreferrer"
+                      >
+                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Open in TestFlight
+                      </a>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Open app &amp; enter invite code</h3>
+                    <p class="step-desc">
+                      Launch <strong>ND PharmInfo</strong> from your Home Screen and enter your single-use invite code during initial setup.
+                    </p>
+                  </div>
+                </li>
+              </ol>
             </div>
-            <a
-              class="btn btn-primary"
-              href="https://github.com/timothy13232/ndh-pharminfo/releases/latest/download/nd-pharminfo.apk"
-            >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              Download Android APK
-            </a>
           </div>
 
-          <div class="download-box">
-            <div>
-              <div class="platform-header">
-                <h3 class="platform-title">iPhone &amp; iPad</h3>
-                <span class="version-pill">App Store</span>
+          <!-- Android / APK panel -->
+          <div id="panel-android" class="tab-panel" role="tabpanel" aria-labelledby="tab-android" hidden="until-found">
+            <div class="panel-inner">
+              <div class="panel-header">
+                <h2 class="panel-title">Android Installation</h2>
+                <span class="version-pill">APK · v1.0.0</span>
               </div>
-              <p class="platform-desc" style="margin-top: 6px;">
-                Install and receive updates directly from the Apple App Store for iOS and iPadOS.
-              </p>
+
+              <ol class="step-list">
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Download the Android APK</h3>
+                    <p class="step-desc">
+                      Tap below to download <code>nd-pharminfo.apk</code> to your device.
+                    </p>
+                    <div class="step-action">
+                      <a
+                        id="android-download-btn"
+                        class="btn btn-primary"
+                        href="https://github.com/timothy13232/ndh-pharminfo/releases/latest/download/nd-pharminfo.apk"
+                      >
+                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download Android APK
+                      </a>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Allow browser install &amp; tap Install</h3>
+                    <p class="step-desc">
+                      Open the downloaded <code>nd-pharminfo.apk</code> file. If Android prompts you, turn on <strong>Allow from this source</strong> (Install unknown apps), then tap <strong>Install</strong>.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="step-card">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <div class="step-body">
+                    <h3 class="step-heading">Open app &amp; enter invite code</h3>
+                    <p class="step-desc">
+                      Open <strong>ND PharmInfo</strong> and enter your single-use invite code. Future updates download automatically inside the app.
+                    </p>
+                  </div>
+                </li>
+              </ol>
             </div>
-            <a
-              class="btn btn-secondary"
-              href="https://apps.apple.com/app/id1620841059"
-              rel="noopener noreferrer"
-            >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              Open on App Store
-            </a>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section aria-labelledby="install-heading">
-        <h2 id="install-heading">Android Installation Steps</h2>
-        <ol class="steps">
-          <li>Tap <strong>Download Android APK</strong> above and wait for <code>nd-pharminfo.apk</code> to finish downloading.</li>
-          <li>Open the downloaded file. If prompted by Android, allow <strong>Install unknown apps</strong> for your browser.</li>
-          <li>Tap <strong>Install</strong>, open <strong>ND PharmInfo</strong>, and enter your single-use invite code during initial setup.</li>
-        </ol>
-      </section>
+      <div class="extra-sections">
+        <details>
+          <summary>What's inside ND PharmInfo</summary>
+          <div class="details-body">
+            <ul class="feature-list">
+              <li><strong>Unified Home Search:</strong> Search drug names, trade names, item codes, and DIOR documents in one place.</li>
+              <li><strong>Hospital Formulary &amp; Monographs:</strong> BNF browsing, status filters, dosing, product photos, and inserts.</li>
+              <li><strong>Critical Antimicrobials &amp; Antidotes:</strong> Tier levels, availability, and clinical indications offline.</li>
+              <li><strong>Clinical Calculators &amp; Med Rec:</strong> Renal function, date/supply duration, Privigen rate, and on-device visual Med Rec.</li>
+              <li><strong>Pharmacy Staff Tools:</strong> Verified access to bin locations (WKS1 / WKS2 / Main Store), Pharmacy Tips, and DIOR PDFs.</li>
+            </ul>
+          </div>
+        </details>
 
-      <section aria-labelledby="features-heading">
-        <h2 id="features-heading">Key Features</h2>
-        <ul class="features" role="list">
-          <li>
-            <strong>Unified Search</strong>
-            <span>Look up drugs by generic name, trade name, or item code directly from Home.</span>
-          </li>
-          <li>
-            <strong>Hospital Formulary &amp; Monographs</strong>
-            <span>Browse by BNF class, filter by status, and view dosing, warnings, product photos, and inserts.</span>
-          </li>
-          <li>
-            <strong>Critical Antimicrobials &amp; Antidotes</strong>
-            <span>Check tier levels, availability, clinical indications, and pack sizes offline.</span>
-          </li>
-          <li>
-            <strong>Clinical Calculators</strong>
-            <span>Renal function (Cockcroft-Gault, MDRD, CKD-EPI 2021), date/supply duration, and Privigen rate.</span>
-          </li>
-          <li>
-            <strong>On-Device Medication Reconciliation</strong>
-            <span>Build visual medication lists locally with no patient identifiers and 48-hour auto-cleanup.</span>
-          </li>
-          <li>
-            <strong>Pharmacy Staff Tools</strong>
-            <span>Verified staff access to shelf locations, pharmacy tips, and searchable reference PDFs.</span>
-          </li>
-        </ul>
-      </section>
-
-      <aside class="notice" aria-label="Access and clinical disclaimer">
-        <p>
-          <strong>Authorized Access:</strong> ND PharmInfo requires a single-use organizational invite code on first launch. No personal user account or patient data is collected.
-        </p>
-        <p>
-          <strong>Clinical Disclaimer:</strong> Intended solely for qualified healthcare professionals as a quick clinical reference. Does not replace professional clinical judgment or official prescribing information.
-        </p>
-      </aside>
+        <details>
+          <summary>Authorized access &amp; clinical disclaimer</summary>
+          <div class="details-body">
+            <p>
+              <strong>Authorized Access:</strong> ND PharmInfo requires a single-use organizational invite code on first launch. No personal user account or patient data is collected.
+            </p>
+            <p>
+              <strong>Clinical Disclaimer:</strong> Intended solely for qualified healthcare professionals as a quick clinical reference. Does not replace professional clinical judgment or official prescribing information.
+            </p>
+          </div>
+        </details>
+      </div>
 
       <footer>
-        <span>ND PharmInfo · Current release: v1.0.0</span>
+        <span>ND PharmInfo · v1.0.0</span>
         <a href="https://timothy13232.github.io/ndh-pharminfo-privacy/" rel="noopener noreferrer">Privacy Policy</a>
       </footer>
     </main>
   </div>
+
+  <!-- Android post-download checklist dialog -->
+  <dialog id="android-next-dialog" closedby="any" aria-labelledby="android-dialog-title">
+    <div class="dialog-inner">
+      <h1 id="android-dialog-title" class="dialog-title">Download started</h1>
+      <p class="dialog-subtitle">Follow these 3 quick steps once <code>nd-pharminfo.apk</code> finishes downloading:</p>
+      <ol class="dialog-steps">
+        <li>Tap the <strong>Download complete</strong> notification (or open your browser's <strong>Downloads</strong> list) and tap <strong>nd-pharminfo.apk</strong>.</li>
+        <li>If Android warns about unknown apps, tap <strong>Settings</strong> &rarr; toggle on <strong>Allow from this source</strong> &rarr; go back.</li>
+        <li>Tap <strong>Install</strong>, open <strong>ND PharmInfo</strong>, and enter your invite code.</li>
+      </ol>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" class="btn btn-primary" autofocus>Got it</button>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/timothy13232/ndh-pharminfo/releases/latest/download/nd-pharminfo.apk"
+        >
+          Download again
+        </a>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isInAppBrowser = /MicroMessenger|WeChat|WhatsApp|FBAN|FBAV|Instagram|Line\/|wv\b/i.test(ua);
+
+      // Show in-app browser warning so users switch to Safari / Chrome
+      const inAppBanner = document.getElementById('inapp-banner');
+      const inAppName = document.getElementById('inapp-browser-name');
+      if (isInAppBrowser && inAppBanner) {
+        if (inAppName) {
+          inAppName.textContent = isIOS ? 'Safari' : isAndroid ? 'Chrome' : 'your browser';
+        }
+        inAppBanner.hidden = false;
+      }
+
+      // Accessible tab controller
+      const tabIOS = document.getElementById('tab-ios');
+      const tabAndroid = document.getElementById('tab-android');
+      const panelIOS = document.getElementById('panel-ios');
+      const panelAndroid = document.getElementById('panel-android');
+      const tabs = [
+        { tab: tabIOS, panel: panelIOS, key: 'ios' },
+        { tab: tabAndroid, panel: panelAndroid, key: 'android' },
+      ];
+
+      function selectTab(targetKey, moveFocus) {
+        for (const item of tabs) {
+          const active = item.key === targetKey;
+          item.tab.setAttribute('aria-selected', String(active));
+          item.tab.tabIndex = active ? 0 : -1;
+          if (active) {
+            item.panel.hidden = false;
+          } else {
+            item.panel.hidden = 'until-found';
+          }
+          if (active && moveFocus) {
+            item.tab.focus();
+          }
+        }
+      }
+
+      for (const item of tabs) {
+        item.tab.addEventListener('click', () => selectTab(item.key, false));
+        item.tab.addEventListener('keydown', (event) => {
+          const idx = tabs.indexOf(item);
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const next = tabs[(idx + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+            selectTab(next.key, true);
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            selectTab(tabs[0].key, true);
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            selectTab(tabs[tabs.length - 1].key, true);
+          }
+        });
+        item.panel.addEventListener('beforematch', () => selectTab(item.key, false));
+      }
+
+      // Auto-select detected mobile OS and badge the active device tab
+      if (isAndroid) {
+        tabAndroid.classList.add('is-detected');
+        selectTab('android', false);
+      } else if (isIOS) {
+        tabIOS.classList.add('is-detected');
+        selectTab('ios', false);
+      }
+
+      // Open Android next-steps checklist modal when Download APK is clicked
+      const androidBtn = document.getElementById('android-download-btn');
+      const nextDialog = document.getElementById('android-next-dialog');
+      if (androidBtn && nextDialog && typeof nextDialog.showModal === 'function') {
+        androidBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            if (!nextDialog.open) {
+              nextDialog.showModal();
+            }
+          }, 250);
+        });
+
+        // Light-dismiss fallback for browsers without native closedby="any"
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const isOutside = (e, dialog) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          nextDialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e, nextDialog);
+          });
+          nextDialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e, nextDialog)) {
+              nextDialog.close();
+            }
+          });
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
