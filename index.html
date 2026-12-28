@@ -241,14 +241,13 @@
     }
 
     .tab-panels {
-      display: grid;
+      display: block;
     }
 
-    .tab-panel {
-      grid-area: 1 / 1;
+    .tab-panel[hidden] {
+      display: none;
     }
 
-    /* Keep padding on inner child so hidden="until-found" renders no empty strip */
     .panel-inner {
       padding-top: 16px;
     }
@@ -687,7 +686,7 @@
           </div>
 
           <!-- Android / APK panel -->
-          <div id="panel-android" class="tab-panel" role="tabpanel" aria-labelledby="tab-android" hidden="until-found">
+          <div id="panel-android" class="tab-panel" role="tabpanel" aria-labelledby="tab-android" hidden>
             <div class="panel-inner">
               <div class="panel-header">
                 <h2 class="panel-title">Android Installation</h2>
@@ -832,11 +831,7 @@
           const active = item.key === targetKey;
           item.tab.setAttribute('aria-selected', String(active));
           item.tab.tabIndex = active ? 0 : -1;
-          if (active) {
-            item.panel.hidden = false;
-          } else {
-            item.panel.hidden = 'until-found';
-          }
+          item.panel.hidden = !active;
           if (active && moveFocus) {
             item.tab.focus();
           }
